@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiny Glittery Red Heart</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: relative;
+      width: 220px;
+      height: 200px;
+      animation: beat 1s infinite;
+      clip-path: path("M 110 200 C 20 120, 0 60, 55 25 C 85 0, 135 0, 165 25 C 220 60, 200 120, 110 200 Z");
+      overflow: hidden;
+      filter: drop-shadow(0 0 15px rgba(255,0,0,0.8));
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .glitter {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, white, red, transparent);
+      border-radius: 50%;
+      animation: sparkle 3s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkle {
+      0%   { opacity: 0; transform: scale(0.5) translateY(0); }
+      50%  { opacity: 1; transform: scale(1.5) translateY(-20px); }
+      100% { opacity: 0; transform: scale(0.5) translateY(-40px); }
+    }
+
+    /* Shiny overlay glow */
+    .shine {
+      position: absolute;
+      top: -30%;
+      left: -30%;
+      width: 160%;
+      height: 160%;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.7), transparent 70%);
+      animation: moveShine 5s infinite linear;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes moveShine {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(50%, 50%) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart" id="heart">
+    <div class="shine"></div>
+  </div>
+
+  <script>
+    const heart = document.getElementById("heart");
+    for (let i = 0; i < 120; i++) {
+      const glitter = document.createElement("div");
+      glitter.classList.add("glitter");
+      glitter.style.top = Math.random() * 200 + "px";
+      glitter.style.left = Math.random() * 220 + "px";
+      glitter.style.animationDelay = Math.random() * 3 + "s";
+      heart.appendChild(glitter);
+    }
+  </script>
+</body>
+</html>
